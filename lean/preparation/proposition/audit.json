@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the range has one term. Both the factorial of zero and the second-kind Stirling number with both arguments zero are one.",
+      "clause": "even-indexed-sequence",
+      "conclusion": "The resulting value is the Fubini number at twice the sequence index. Lean casts each factor to the integers before computing the product and sum.",
+      "definitions": "The sum from zero through twice the index uses the factorial of the summation index and the second-kind Stirling number at twice the sequence index.",
+      "dependencies": "The definition uses the finite range and sum in Mathlib together with the natural factorial and the second-kind Stirling count.",
+      "hypotheses": "The formula for the sequence is unconditional at every nonnegative index, including indices below the cutoff used for adjacent differences.",
+      "nonvacuity": "Every natural index has a nonempty summation range, since the range parameter is twice the index plus one.",
+      "quantifiers": "The source defines a sequence at every nonnegative index. The Lean function takes a natural index and sums over a finite natural range.",
+      "scope_and_credit": "The sum is stated in the formula section of OEIS A249938 and the adjacent line identifies the sequence with the even-indexed Fubini numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set has exactly one partition into zero blocks, so the stated normalization supplies the correct term for the sequence at zero.",
+      "clause": "second-kind-stirling-count",
+      "conclusion": "The second-kind Stirling count is the second factor of the source summand. Its integer cast preserves its natural value.",
+      "definitions": "The second-kind Stirling number counts partitions of a set of the given size into the given number of nonempty blocks.",
+      "dependencies": "Mathlib supplies Nat.stirlingSecond at the same two inputs and with the same zero case as the count in the source formula.",
+      "hypotheses": "The count is a definition used inside the sum. It requires no extra hypothesis on the summand or a restriction to positive argument sizes.",
+      "nonvacuity": "In particular there is one partition into one block for each nonempty finite set. Such a term occurs in every positive-index sum.",
+      "quantifiers": "The assumption text describes the count for finite set sizes and block counts, both taking natural values in the Lean summand.",
+      "scope_and_credit": "This paragraph explains the standard count denoted by Stirling2 in the OEIS formula. Provvedi is credited for the divisibility conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index two is included, giving the difference between indices three and two. The excluded difference from index one to two equals 72.",
+      "clause": "positive-modulus-and-index-range",
+      "conclusion": "The left side says that every eligible difference is zero modulo the fixed modulus. Integer divisibility by the cast modulus expresses that congruence.",
+      "definitions": "The difference uses the integer-valued sequence at the successor index and at the original index. A natural modulus is cast to an integer.",
+      "dependencies": "The statement uses natural order for the index and modulus guards, and integer subtraction and divisibility for each difference.",
+      "hypotheses": "The outer positivity guard excludes zero as a modulus. The inner strict inequality starts the adjacent differences at index two.",
+      "nonvacuity": "There are admissible indices starting at two and admissible moduli starting at one, so the positivity and index guards leave instances to check.",
+      "quantifiers": "For each positive modulus, the left side quantifies over all natural indices strictly greater than one before it is compared with divisibility of 288.",
+      "scope_and_credit": "The cutoff comes from the first line of the conjecture block and the sequence domain comes from the formula section and the offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At modulus one the left and right divisibilities both hold. The first two eligible differences, starting at indices two and three, are 4608 and 541152.",
+      "clause": "common-divisor-characterization",
+      "conclusion": "A positive modulus divides 288 exactly when it divides all eligible differences. The Lean biconditional preserves both directions and the divisor order.",
+      "definitions": "Zero congruence modulo a positive integer means that the modulus divides the integer difference. The same modulus is a natural divisor on the right.",
+      "dependencies": "For a positive natural modulus, congruence of the difference to zero and integer divisibility describe the same relation. The right side uses natural divisibility.",
+      "hypotheses": "In the forward implication the hypothesis covers all differences at indices greater than one. In the reverse implication the hypothesis is divisibility of 288.",
+      "nonvacuity": "The right side ranges over positive divisors, and the left side uses actual differences at infinitely many admissible indices.",
+      "quantifiers": "The two implications hold for each positive modulus. In each implication the divisibility of the adjacent differences is quantified as a single universal condition.",
+      "scope_and_credit": "This biconditional is the first conjecture of Federico Provvedi in his 7 November 2020 comment block. The prime-period claim occurs in the following conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06eda9804f3d911af208270c2bc1413737bacacd3d0e050ae0c319cf795b9722",
+  "repository": "lean4human/L4H-20261211-001733-964A-CommonDivisorsOfEvenFubiniDifferences",
+  "reviewer_operation": "site-review-kvInioGjQSTeSUYZq3m9_EEQl5k923NWf0CyIYlRJEM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS comments give the first conjecture and its author and date, and the formula section specifies the factorial and Stirling sum at every nonnegative index. The frozen manuscript and target give that sum with both endpoints and preserve the index cutoff and both implications of the common-divisor characterization. The separate period conjecture occurs on the next source line.",
+  "source_digest": "6e8b795c9508c2d2791318246e9c62543a85efc644e248fd55113172bc1ac5d5",
+  "target_id": "proposition"
+}

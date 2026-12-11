@@ -24,6 +24,30 @@
           "value": "确定从下标二起的偶数下标富比尼数相邻差的全部公因数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum includes the zero-index term, which equals one. The first eligible adjacent difference starts at index two. Modulus one is allowed.",
+        "correspondence": {
+          "conclusion": "Every such difference is a multiple of the fixed modulus if and only if that modulus divides two hundred eighty-eight.",
+          "correspondence": "Lean represents nonnegative indices by naturals, forms differences in the integers and uses integer divisibility for congruence to zero.",
+          "definitions": "The formula section gives the factorial-weighted sum of second-kind Stirling numbers of order twice the index, with the upper limit included.",
+          "hypotheses": "The modulus is positive. The sequence is defined on all nonnegative indices, and only differences starting at index two or later enter the universal condition.",
+          "reviewer": "site-review-kvInioGjQSTeSUYZq3m9_EEQl5k923NWf0CyIYlRJEM",
+          "scope": "The source paragraph immediately following this conjecture asks about periods. Its prime-modulus clause belongs to a separate Lean4Human problem.",
+          "source_statement": "The first conjecture in Federico Provvedi’s 7 November 2020 OEIS comments characterizes all positive common divisors of consecutive differences starting at index two."
+        },
+        "dependencies": "The target imports Mathlib for factorials, second-kind Stirling numbers, finite sums, and integer and natural divisibility.",
+        "domains": "The index, summation index, and modulus are natural numbers. The sequence values and differences are integers.",
+        "evidence": {
+          "audit_sha256": "482379af8aa70d1ff5d980718bdeda54a6ccbe270a7937b1815bc5e9cc1faa2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06eda9804f3d911af208270c2bc1413737bacacd3d0e050ae0c319cf795b9722"
+        },
+        "nonvacuity": "Index two supplies a concrete difference to test. The divisor one meets both sides and two hundred eighty-eight is an admissible modulus.",
+        "preparer": "site-publication-42a898146a47672145d5fb054c3ca91bb0c6fadb",
+        "reviewer": "site-review-kvInioGjQSTeSUYZq3m9_EEQl5k923NWf0CyIYlRJEM",
+        "source_sha256": "6e8b795c9508c2d2791318246e9c62543a85efc644e248fd55113172bc1ac5d5",
+        "target_digest": "b4009b1ef3a61cfe05944bb8477715b0c9f6b62c1204b082b06dd9000cb3a1d5"
+      },
       "source": {
         "authors": [
           "Federico Provvedi"
@@ -34,7 +58,7 @@
         "revision": "42a898146a47672145d5fb054c3ca91bb0c6fadb",
         "sha256": "6e8b795c9508c2d2791318246e9c62543a85efc644e248fd55113172bc1ac5d5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4009b1ef3a61cfe05944bb8477715b0c9f6b62c1204b082b06dd9000cb3a1d5"
     }
   }
