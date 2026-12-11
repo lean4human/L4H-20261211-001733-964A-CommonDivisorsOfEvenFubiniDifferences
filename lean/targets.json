@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001733-964A-CommonDivisorsOfEvenFubiniDifferences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $n$, define the even-indexed Fubini number $a(n)$ by\n\n$$a(n)=\\sum_{k=0}^{2n} k!\\,S(2n,k).$$\n\nProve that for every positive integer $m$,\n\n$$\\left(\\forall n\\in\\mathbb{Z}_{\\ge 0},\\ n>1\\implies a(n+1)-a(n)\\equiv 0\\pmod{m}\\right)\\quad\\Longleftrightarrow\\quad m\\mid 288.$$",
+          "title": "Provvedi’s divisibility conjecture for even-indexed Fubini numbers",
+          "value": "Determines the common divisors of all consecutive differences of the even-indexed Fubini numbers starting at index two."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义偶数下标的富比尼数 $a(n)$ 如下。\n\n$$a(n)=\\sum_{k=0}^{2n} k!\\,S(2n,k).$$\n\n证明对每个正整数 $m$，都有\n\n$$\\left(\\forall n\\in\\mathbb{Z}_{\\ge 0},\\ n>1\\implies a(n+1)-a(n)\\equiv 0\\pmod{m}\\right)\\quad\\Longleftrightarrow\\quad m\\mid 288.$$",
+          "title": "普罗韦迪关于偶数下标富比尼数相邻差的整除性猜想",
+          "value": "确定从下标二起的偶数下标富比尼数相邻差的全部公因数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Federico Provvedi"
+        ],
+        "locator": "First conjecture in the comments headed by Federico Provvedi’s name and dated 7 November 2020. The finite sum defining the sequence appears in the formula section.",
+        "path": "README.md",
+        "prior_credit": "Federico Provvedi proposed the divisibility conjecture. Paul D. Hanna created the sequence entry that records the conjecture and the definition.",
+        "revision": "42a898146a47672145d5fb054c3ca91bb0c6fadb",
+        "sha256": "6e8b795c9508c2d2791318246e9c62543a85efc644e248fd55113172bc1ac5d5"
+      },
+      "state": "preparing",
+      "target_digest": "b4009b1ef3a61cfe05944bb8477715b0c9f6b62c1204b082b06dd9000cb3a1d5"
+    }
+  }
 }
